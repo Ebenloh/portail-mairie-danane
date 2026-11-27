@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mairie de Danané</title>
+<meta name="description" content="Portail officiel de la Mairie de Danané, Cité des Ronces – Région du Tonkpi, Côte d'Ivoire">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Allura&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          foret: { 50:'#EEF6EE', 100:'#D6EAD7', 200:'#A9D2AB', 500:'#2E7D32', 600:'#1B5E20', 700:'#164D1A', 800:'#103A14', 900:'#0A2A0D' },
+          ivoire: { 50:'#FFF3E8', 100:'#FFE0C2', 500:'#F57C00', 600:'#E65100', 700:'#BF4300' },
+          gris: { 50:'#F8F9FA', 100:'#F0F2F1', 200:'#E2E6E3', 400:'#8A948C', 600:'#4F5A52', 800:'#1F2A22' }
+        },
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          signature: ['Allura', 'cursive']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Portail institutionnel : bandes pleine largeur, conteneur centré 1200px, vert forêt + orange d'accent */
+  :root { --vert:#1B5E20; --orange:#E65100; --fond:#FFFFFF; --fond-2:#F8F9FA; --texte:#1F2A22; color-scheme: light; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  .modal[hidden] { pointer-events: none; }
+  body { background: var(--fond); color: var(--texte); font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; font-weight: 700; }
+  :focus-visible { outline: 3px solid #F57C00; outline-offset: 2px; border-radius: 6px; }
+  .site-header { top: env(safe-area-inset-top, 0px); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: #fff; }
+
+  /* Menus déroulants desktop */
+  .nav-item:hover > .dropdown, .nav-item:focus-within > .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .dropdown { opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; }
+
+  /* Cartes démarches : aperçu des pièces au survol */
+  .demarche-card .apercu { max-height: 0; opacity: 0; transition: max-height .35s ease, opacity .25s ease; overflow: hidden; }
+  .demarche-card:hover .apercu, .demarche-card:focus-within .apercu { max-height: 220px; opacity: 1; }
+  @media (hover: none) { .demarche-card .apercu { max-height: none; opacity: 1; } }
+
+  /* Modale */
+  .modal-backdrop { transition: opacity .2s ease; }
+  .modal-panel { transition: transform .25s ease, opacity .2s ease; }
+  .modal[data-open="false"] .modal-backdrop { opacity: 0; }
+  .modal[data-open="false"] .modal-panel { opacity: 0; transform: translateY(16px) scale(.98); }
+
+  .hero-ground { background: linear-gradient(180deg, #0A2A0D 0%, #164D1A 100%); }
+  .motif-dan { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 14px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- ============ TOP BAR ============ -->
+<div class="bg-foret-800 text-foret-50 text-[13px]">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <span class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-ivoire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        Mairie : <strong class="tabnum font-semibold text-white">+225 27 32 79 23 63</strong>
+      </span>
+      <span class="hidden sm:inline">Police secours : <strong class="text-white tabnum">110 / 111</strong></span>
+      <span class="hidden sm:inline">Hôpital Général / SAMU : <strong class="text-white tabnum">185</strong></span>
+      <span class="hidden md:inline">Pompiers : <strong class="text-white tabnum">180</strong></span>
+    </div>
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-ivoire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Lun – Ven : <span class="tabnum">7h30 – 17h30</span>
+      </span>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-white">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5.5h-3c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V22h3.5v-7.5H16l.6-3.5h-3.1V9.6c0-.4.2-.6.5-.6z"/></svg>
+        Page officielle
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header sticky z-50 bg-white/95 backdrop-blur border-b border-gris-200">
+  <div class="max-w-7xl mx-auto px-4 h-[76px] flex items-center justify-between gap-4">
+    <a href="#accueil" class="flex items-center gap-3 shrink-0" aria-label="Mairie de Danané – accueil">
+      <img src="img/logo.jpg" alt="Armoiries de la Commune de Danané" class="w-14 h-14 object-contain mix-blend-multiply">
+      <span class="leading-tight">
+        <span class="block text-[11px] eyebrow text-ivoire-600">République de Côte d'Ivoire</span>
+        <span class="block text-lg font-extrabold text-foret-700">Mairie de Danané</span>
+        <span class="block text-[12px] text-gris-600 -mt-0.5">La Cité des Ronces</span>
+      </span>
+    </a>
+
+    <nav class="hidden xl:flex items-center gap-0.5 text-[15px] font-semibold text-gris-800 whitespace-nowrap" aria-label="Navigation principale">
+      <div class="nav-item relative">
+        <button class="px-3 py-2 rounded-lg hover:bg-foret-50 hover:text-foret-700 flex items-center gap-1">La Mairie <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dropdown absolute left-0 top-full pt-2 w-64">
+          <div class="bg-white rounded-xl shadow-xl border border-gris-200 p-2 text-[14px] font-medium">
+            <a href="#mot-du-maire" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Mot du Maire</a>
+            <a href="#" data-info="conseil" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Conseil municipal</a>
+            <a href="#" data-info="organigramme" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Organigramme & services</a>
+            <a href="#" data-info="budget" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Budget communal</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item relative">
+        <button class="px-3 py-2 rounded-lg hover:bg-foret-50 hover:text-foret-700 flex items-center gap-1">Démarches & État civil <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dropdown absolute left-0 top-full pt-2 w-64">
+          <div class="bg-white rounded-xl shadow-xl border border-gris-200 p-2 text-[14px] font-medium">
+            <a href="#" data-demarche="naissance" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Naissance</a>
+            <a href="#" data-demarche="mariage" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Mariage</a>
+            <a href="#" data-demarche="deces" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Décès</a>
+            <a href="#" data-demarche="legalisation" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Légalisation</a>
+            <a href="#" data-demarche="urbanisme" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Urbanisme</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item relative">
+        <button class="px-3 py-2 rounded-lg hover:bg-foret-50 hover:text-foret-700 flex items-center gap-1">Grands projets <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dropdown absolute left-0 top-full pt-2 w-56">
+          <div class="bg-white rounded-xl shadow-xl border border-gris-200 p-2 text-[14px] font-medium">
+            <a href="#projets" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Voirie</a>
+            <a href="#projets" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Écoles</a>
+            <a href="#projets" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Santé</a>
+            <a href="#projets" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Marché</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item relative">
+        <button class="px-3 py-2 rounded-lg hover:bg-foret-50 hover:text-foret-700 flex items-center gap-1">Découvrir Danané <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dropdown absolute left-0 top-full pt-2 w-60">
+          <div class="bg-white rounded-xl shadow-xl border border-gris-200 p-2 text-[14px] font-medium">
+            <a href="#decouvrir" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Histoire</a>
+            <a href="#decouvrir" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Quartiers & villages</a>
+            <a href="#decouvrir" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Hôtels & hébergement</a>
+            <a href="#infos" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Transports</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item relative">
+        <button class="px-3 py-2 rounded-lg hover:bg-foret-50 hover:text-foret-700 flex items-center gap-1">Actualités <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dropdown absolute right-0 top-full pt-2 w-56">
+          <div class="bg-white rounded-xl shadow-xl border border-gris-200 p-2 text-[14px] font-medium">
+            <a href="#actualites" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Communiqués</a>
+            <a href="#actualites" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Agenda</a>
+            <a href="#infos" class="block px-3 py-2 rounded-lg hover:bg-foret-50">Pharmacies de garde</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button data-open-contact class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-foret-600 text-foret-700 font-semibold text-[14px] hover:bg-foret-50 whitespace-nowrap">Nous contacter</button>
+      <button data-open-edemarches class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ivoire-600 hover:bg-ivoire-700 text-white font-semibold text-[14px] shadow-sm whitespace-nowrap">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        E-Démarches
+      </button>
+      <button id="burger" class="xl:hidden p-2 rounded-lg hover:bg-gris-100" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg class="w-7 h-7 text-foret-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div id="mobileMenu" class="xl:hidden border-t border-gris-200 bg-white" hidden>
+    <div class="max-w-7xl mx-auto px-4 py-3 text-[15px] font-semibold text-gris-800">
+      <details class="border-b border-gris-100 py-1"><summary class="py-2 cursor-pointer">La Mairie</summary>
+        <div class="pl-3 pb-2 flex flex-col text-[14px] font-medium text-gris-600">
+          <a class="py-1.5" href="#mot-du-maire">Mot du Maire</a><a class="py-1.5" href="#" data-info="conseil">Conseil municipal</a><a class="py-1.5" href="#" data-info="organigramme">Organigramme & services</a><a class="py-1.5" href="#" data-info="budget">Budget communal</a>
+        </div></details>
+      <details class="border-b border-gris-100 py-1"><summary class="py-2 cursor-pointer">Démarches & État civil</summary>
+        <div class="pl-3 pb-2 flex flex-col text-[14px] font-medium text-gris-600">
+          <a class="py-1.5" href="#" data-demarche="naissance">Naissance</a><a class="py-1.5" href="#" data-demarche="mariage">Mariage</a><a class="py-1.5" href="#" data-demarche="deces">Décès</a><a class="py-1.5" href="#" data-demarche="legalisation">Légalisation</a><a class="py-1.5" href="#" data-demarche="urbanisme">Urbanisme</a>
+        </div></details>
+      <details class="border-b border-gris-100 py-1"><summary class="py-2 cursor-pointer">Grands projets</summary>
+        <div class="pl-3 pb-2 flex flex-col text-[14px] font-medium text-gris-600">
+          <a class="py-1.5" href="#projets">Voirie</a><a class="py-1.5" href="#projets">Écoles</a><a class="py-1.5" href="#projets">Santé</a><a class="py-1.5" href="#projets">Marché</a>
+        </div></details>
+      <details class="border-b border-gris-100 py-1"><summary class="py-2 cursor-pointer">Découvrir Danané</summary>
+        <div class="pl-3 pb-2 flex flex-col text-[14px] font-medium text-gris-600">
+          <a class="py-1.5" href="#decouvrir">Histoire</a><a class="py-1.5" href="#decouvrir">Quartiers & villages</a><a class="py-1.5" href="#decouvrir">Hôtels</a><a class="py-1.5" href="#infos">Transports</a>
+        </div></details>
+      <details class="py-1"><summary class="py-2 cursor-pointer">Actualités</summary>
+        <div class="pl-3 pb-2 flex flex-col text-[14px] font-medium text-gris-600">
+          <a class="py-1.5" href="#actualites">Communiqués</a><a class="py-1.5" href="#actualites">Agenda</a><a class="py-1.5" href="#infos">Pharmacies de garde</a>
+        </div></details>
+      <div class="grid grid-cols-2 gap-2 pt-3">
+        <button data-open-contact class="px-4 py-3 rounded-lg border-2 border-foret-600 text-foret-700 text-[14px]">Nous contacter</button>
+        <button data-open-edemarches class="px-4 py-3 rounded-lg bg-ivoire-600 text-white text-[14px]">E-Démarches</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="accueil">
+
+<!-- ============ HERO ============ -->
+<section class="relative hero-ground overflow-hidden">
+  <!-- Vue aérienne de Danané -->
+  <img src="img/banniere.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 45%">
+  <svg hidden viewBox="0 0 1440 640" aria-hidden="true">
+    <defs>
+      <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B26B"/><stop offset=".45" stop-color="#C9DDB4"/><stop offset="1" stop-color="#7FB383"/></linearGradient>
+      <linearGradient id="brume" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1440" height="640" fill="url(#ciel)"/>
+    <circle cx="1080" cy="170" r="70" fill="#FFE0C2" opacity=".9"/>
+    <path d="M0 330 L120 250 L230 300 L360 190 L470 260 L590 170 L720 250 L850 150 L980 240 L1100 180 L1220 250 L1340 200 L1440 240 V640 H0 Z" fill="#6FA374"/>
+    <rect y="230" width="1440" height="120" fill="url(#brume)"/>
+    <path d="M0 400 L150 320 L280 370 L420 280 L560 360 L700 290 L840 370 L980 300 L1120 360 L1260 300 L1440 350 V640 H0 Z" fill="#3F7F45"/>
+    <path d="M0 470 L180 400 L340 450 L520 380 L700 450 L880 390 L1060 450 L1240 400 L1440 440 V640 H0 Z" fill="#245F2A"/>
+    <path d="M0 540 C240 500 420 560 720 520 C1000 485 1200 545 1440 515 V640 H0 Z" fill="#123F17"/>
+    <g fill="#0E3412">
+      <path d="M90 545 l14 -46 l14 46z"/><path d="M130 548 l10 -34 l10 34z"/><path d="M1260 530 l14 -50 l14 50z"/><path d="M1300 534 l10 -36 l10 36z"/><path d="M1340 528 l12 -42 l12 42z"/>
+    </g>
+  </svg>
+  <div class="absolute inset-0 bg-gradient-to-b from-foret-900/75 via-foret-900/55 to-foret-900/85"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
+    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-foret-50 text-[13px] font-medium backdrop-blur">
+      <span class="w-2 h-2 rounded-full bg-ivoire-500"></span> Région du Tonkpi · Ouest de la Côte d'Ivoire
+    </span>
+    <h1 class="mt-5 text-3xl sm:text-4xl md:text-[52px] md:leading-[1.1] font-extrabold text-white max-w-4xl mx-auto">
+      Bienvenue sur le portail officiel de la Mairie de Danané
+    </h1>
+    <p class="mt-4 text-lg md:text-xl text-foret-50/90 max-w-2xl mx-auto">
+      Au service des citoyens pour le développement de la Cité des Ronces
+    </p>
+
+    <form id="searchForm" class="relative mt-8 max-w-2xl mx-auto" role="search">
+      <label for="search" class="sr-only">Rechercher sur le portail</label>
+      <div class="flex items-center bg-white rounded-xl shadow-2xl p-1.5 gap-1">
+        <svg class="w-5 h-5 text-gris-400 ml-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" autocomplete="off" placeholder="Rechercher une démarche, un service, une actualité..." class="flex-1 min-w-0 px-2 py-3 text-[15px] text-gris-800 placeholder:text-gris-400 bg-transparent focus:outline-none">
+        <button class="px-5 py-3 rounded-lg bg-foret-600 hover:bg-foret-700 text-white font-semibold text-[15px]">Rechercher</button>
+      </div>
+      <div id="searchResults" class="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-gris-200 text-left overflow-hidden z-20" hidden></div>
+      <p class="mt-3 text-[13px] text-foret-50/80">Suggestions : <button type="button" class="suggest underline decoration-dotted hover:text-white">acte de naissance</button> · <button type="button" class="suggest underline decoration-dotted hover:text-white">légalisation</button> · <button type="button" class="suggest underline decoration-dotted hover:text-white">pharmacie de garde</button></p>
+    </form>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="#demarches" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-ivoire-600 hover:bg-ivoire-700 text-white font-semibold shadow-lg">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+        Faire une démarche
+      </a>
+      <a href="#projets" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold backdrop-blur">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+        Grands projets
+      </a>
+      <a href="#actualites" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold backdrop-blur">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        Actualités
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Bandeau d'alerte -->
+<div class="bg-ivoire-50 border-b border-ivoire-100">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
+    <span class="px-2 py-0.5 rounded bg-ivoire-600 text-white text-[12px] font-bold eyebrow">Communiqué</span>
+    <p class="text-gris-800">Campagne d'enregistrement tardif des naissances : audiences foraines dans les villages de la commune du <strong>2 au 18 décembre 2026</strong>.</p>
+    <button data-article="0" class="text-ivoire-700 font-semibold hover:underline">Lire le communiqué →</button>
+  </div>
+</div>
+
+<!-- ============ DÉMARCHES ============ -->
+<section id="demarches" class="bg-gris-50 py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-ivoire-600">Accès rapide</p>
+        <h2 class="mt-2 text-2xl md:text-4xl font-extrabold text-foret-700">Vos démarches administratives</h2>
+        <p class="mt-3 text-gris-600">Consultez les pièces à fournir avant de vous déplacer. Survolez une carte pour un aperçu, cliquez pour le détail complet, les délais et les frais.</p>
+      </div>
+      <button data-open-edemarches class="inline-flex items-center gap-2 text-foret-700 font-semibold hover:text-ivoire-600">Toutes les e-démarches <span aria-hidden="true">→</span></button>
+    </div>
+    <div id="demarchesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- ============ MOT DU MAIRE ============ -->
+<section id="mot-du-maire" class="py-16 md:py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-[380px_1fr] gap-10 lg:gap-16 items-center">
+    <figure class="relative mx-auto w-full max-w-[340px] lg:max-w-none">
+      <div class="absolute -top-4 -left-4 w-full h-full rounded-2xl bg-foret-100" aria-hidden="true"></div>
+      <div class="absolute -bottom-4 -right-4 w-24 h-24 rounded-2xl bg-ivoire-600" aria-hidden="true"></div>
+      <div class="relative aspect-[4/5] max-w-full rounded-2xl overflow-hidden bg-foret-800 shadow-xl">
+        <img src="img/maire.jpg" alt="Lacina Diabaté Khalifa, Maire de la Commune de Danané" class="w-full h-full object-cover" style="object-position:center 15%">
+      </div>
+      <figcaption class="relative mt-8 text-center lg:text-left">
+        <p class="font-extrabold text-foret-700 text-lg">Lacina Diabaté Khalifa</p>
+        <p class="text-gris-600 text-[14px]">Maire de la Commune de Danané</p>
+      </figcaption>
+    </figure>
+
+    <div class="min-w-0">
+      <p class="eyebrow text-ivoire-600">Le mot du Maire</p>
+      <h2 class="mt-2 text-2xl md:text-4xl font-extrabold text-foret-700">Une mairie proche de vous, une commune qui avance</h2>
+      <svg class="mt-6 w-10 h-10 text-ivoire-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 17c-2 0-3.5-1.6-3.5-3.8C3.5 9.4 6 6.5 9.5 5.5l.6 1.3C8 7.7 6.8 9.3 6.7 11c.3-.1.7-.2 1-.2 1.9 0 3.3 1.4 3.3 3.2S9.4 17 7 17zm9.5 0c-2 0-3.5-1.6-3.5-3.8 0-3.8 2.5-6.7 6-7.7l.6 1.3c-2.1.9-3.3 2.5-3.4 4.2.3-.1.7-.2 1-.2 1.9 0 3.3 1.4 3.3 3.2S18.9 17 16.5 17z"/></svg>
+      <div class="mt-4 space-y-4 text-[17px] leading-relaxed text-gris-800 max-w-[65ch]">
+        <p>Chères populations de Danané, chers visiteurs,</p>
+        <p>C'est avec une grande fierté que je vous souhaite la bienvenue sur le nouveau portail officiel de notre commune. Ce site est né d'une conviction simple : l'administration municipale doit être accessible à chacun, qu'il habite au centre-ville, dans les quartiers périphériques ou dans les villages rattachés à la commune.</p>
+        <p>Désormais, vous pouvez préparer vos démarches d'état civil, suivre l'avancement des chantiers et consulter les informations pratiques sans vous déplacer inutilement. Moderniser nos services, c'est vous faire gagner du temps et rendre notre action plus transparente.</p>
+        <p>Carrefour entre la Côte d'Ivoire, la Guinée et le Libéria, Danané dispose d'atouts considérables. Avec le Conseil municipal et l'ensemble des agents de la Mairie, nous poursuivons sans relâche la réhabilitation de nos routes, l'amélioration de nos écoles et de nos centres de santé, et la modernisation de notre marché. Ensemble, faisons de la Cité des Ronces une ville où il fait bon vivre, entreprendre et grandir.</p>
+      </div>
+      <div class="mt-8 flex flex-wrap items-end gap-6">
+        <div>
+          <p class="font-signature text-5xl text-foret-700 leading-none">Lacina Diabaté Khalifa</p>
+          <p class="mt-2 text-[14px] text-gris-600">Le Maire de la Commune de Danané</p>
+        </div>
+        <button data-info="conseil" class="ml-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-foret-50 text-foret-700 font-semibold text-[14px] hover:bg-foret-100">Découvrir le Conseil municipal →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BILAN & PROJETS ============ -->
+<section id="projets" class="relative bg-foret-700 text-white py-16 md:py-24 overflow-hidden">
+  <div class="motif-dan absolute inset-0" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-ivoire-500">Bilan & grands projets</p>
+      <h2 class="mt-2 text-2xl md:text-4xl font-extrabold">Des engagements tenus, des chantiers visibles</h2>
+      <p class="mt-3 text-foret-100">La commune investit dans les infrastructures qui changent le quotidien : circuler, apprendre, se soigner et commercer dans de bonnes conditions.</p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="rounded-2xl bg-white/10 border border-white/15 p-6 backdrop-blur">
+        <p class="text-5xl md:text-6xl font-extrabold tabnum"><span class="counter" data-target="75">75</span></p>
+        <p class="mt-2 font-semibold">projets engagés</p>
+        <p class="text-[14px] text-foret-100">depuis le début de la mandature</p>
+      </div>
+      <div class="rounded-2xl bg-white/10 border border-white/15 p-6 backdrop-blur">
+        <p class="text-5xl md:text-6xl font-extrabold tabnum"><span class="counter" data-target="40">40</span><span class="text-3xl text-ivoire-500"> km</span></p>
+        <p class="mt-2 font-semibold">de voirie reprofilés</p>
+        <p class="text-[14px] text-foret-100">en ville et dans les villages</p>
+      </div>
+      <div class="rounded-2xl bg-ivoire-600 p-6">
+        <p class="text-5xl md:text-6xl font-extrabold tabnum"><span class="counter" data-target="29">29</span></p>
+        <p class="mt-2 font-semibold">chantiers en cours</p>
+        <p class="text-[14px] text-ivoire-100">suivis par les services techniques</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <!-- Projet 1 -->
+      <article class="bg-white text-gris-800 rounded-2xl overflow-hidden flex flex-col">
+        <div class="relative aspect-[16/9] max-w-full bg-[#D9C7A6]">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#BFD9B3"/><path d="M0 70 L60 40 L120 65 L190 30 L260 60 L320 45 V180 H0Z" fill="#5E9663"/>
+            <path d="M120 180 L150 80 L170 80 L200 180Z" fill="#B78E57"/><path d="M158 90 v10 M158 115 v14 M157 145 v20" stroke="#fff" stroke-width="3"/>
+            <rect x="215" y="112" width="58" height="26" rx="4" fill="#F57C00"/><rect x="250" y="98" width="22" height="16" rx="2" fill="#E65100"/><circle cx="228" cy="142" r="8" fill="#1F2A22"/><circle cx="262" cy="142" r="8" fill="#1F2A22"/>
+          </svg>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white text-foret-700 text-[12px] font-bold">Voirie</span>
+        </div>
+        <div class="p-6 flex flex-col gap-3 flex-1">
+          <h3 class="text-lg font-bold text-foret-700">Réhabilitation des routes urbaines et villageoises</h3>
+          <p class="text-[15px] text-gris-600">Reprofilage des axes de desserte des quartiers, curage des caniveaux et ouverture de pistes vers les villages pour faciliter l'écoulement des produits agricoles.</p>
+          <div class="mt-auto pt-2">
+            <div class="flex justify-between text-[13px] font-semibold"><span>Avancement</span><span class="tabnum">68 %</span></div>
+            <div class="mt-1.5 h-2 rounded-full bg-gris-100"><div class="h-2 rounded-full bg-foret-600" style="width:68%"></div></div>
+          </div>
+          <button data-projet="0" class="self-start text-ivoire-600 font-semibold text-[14px] hover:underline">Voir le détail du projet →</button>
+        </div>
+      </article>
+      <!-- Projet 2 -->
+      <article class="bg-white text-gris-800 rounded-2xl overflow-hidden flex flex-col">
+        <div class="relative aspect-[16/9] max-w-full">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#FFE0C2"/><rect y="140" width="320" height="40" fill="#C9A06B"/>
+            <path d="M30 140 V90 L80 65 L130 90 V140Z" fill="#fff"/><path d="M22 92 L80 60 L138 92" fill="none" stroke="#E65100" stroke-width="7"/>
+            <rect x="45" y="100" width="18" height="16" fill="#1B5E20"/><rect x="97" y="100" width="18" height="16" fill="#1B5E20"/><rect x="71" y="112" width="18" height="28" fill="#164D1A"/>
+            <path d="M165 140 L180 95 H300 L315 140Z" fill="#2E7D32"/><path d="M170 95 h140 l-8 -16 h-124z" fill="#E65100"/>
+            <rect x="190" y="110" width="22" height="14" rx="2" fill="#F6B26B"/><rect x="222" y="110" width="22" height="14" rx="2" fill="#A9D2AB"/><rect x="254" y="110" width="22" height="14" rx="2" fill="#F6B26B"/>
+          </svg>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white text-foret-700 text-[12px] font-bold">Marché & écoles</span>
+        </div>
+        <div class="p-6 flex flex-col gap-3 flex-1">
+          <h3 class="text-lg font-bold text-foret-700">Modernisation du marché et des écoles</h3>
+          <p class="text-[15px] text-gris-600">Construction de hangars et d'étals au grand marché, assainissement des allées, réfection de salles de classe et dotation en tables-bancs pour les écoles primaires.</p>
+          <div class="mt-auto pt-2">
+            <div class="flex justify-between text-[13px] font-semibold"><span>Avancement</span><span class="tabnum">54 %</span></div>
+            <div class="mt-1.5 h-2 rounded-full bg-gris-100"><div class="h-2 rounded-full bg-foret-600" style="width:54%"></div></div>
+          </div>
+          <button data-projet="1" class="self-start text-ivoire-600 font-semibold text-[14px] hover:underline">Voir le détail du projet →</button>
+        </div>
+      </article>
+      <!-- Projet 3 -->
+      <article class="bg-white text-gris-800 rounded-2xl overflow-hidden flex flex-col">
+        <div class="relative aspect-[16/9] max-w-full">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#D6EAD7"/><rect y="145" width="320" height="35" fill="#8FBF93"/>
+            <rect x="70" y="70" width="180" height="75" fill="#fff"/><rect x="60" y="62" width="200" height="12" fill="#1B5E20"/>
+            <rect x="140" y="30" width="40" height="40" rx="6" fill="#E65100"/><path d="M160 38 v24 M148 50 h24" stroke="#fff" stroke-width="6"/>
+            <rect x="88" y="88" width="26" height="20" fill="#A9D2AB"/><rect x="206" y="88" width="26" height="20" fill="#A9D2AB"/><rect x="146" y="105" width="28" height="40" fill="#2E7D32"/>
+          </svg>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white text-foret-700 text-[12px] font-bold">Santé</span>
+        </div>
+        <div class="p-6 flex flex-col gap-3 flex-1">
+          <h3 class="text-lg font-bold text-foret-700">Amélioration des centres de santé</h3>
+          <p class="text-[15px] text-gris-600">Réhabilitation de centres de santé urbains et ruraux, raccordement à l'eau potable et à l'électricité, construction de logements pour le personnel soignant.</p>
+          <div class="mt-auto pt-2">
+            <div class="flex justify-between text-[13px] font-semibold"><span>Avancement</span><span class="tabnum">41 %</span></div>
+            <div class="mt-1.5 h-2 rounded-full bg-gris-100"><div class="h-2 rounded-full bg-foret-600" style="width:41%"></div></div>
+          </div>
+          <button data-projet="2" class="self-start text-ivoire-600 font-semibold text-[14px] hover:underline">Voir le détail du projet →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTUALITÉS ============ -->
+<section id="actualites" class="py-16 md:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="eyebrow text-ivoire-600">Actualités & vie citoyenne</p>
+        <h2 class="mt-2 text-2xl md:text-4xl font-extrabold text-foret-700">La vie de la commune</h2>
+      </div>
+      <a href="#actualites" class="text-foret-700 font-semibold hover:text-ivoire-600">Toutes les actualités →</a>
+    </div>
+
+    <div class="grid lg:grid-cols-[1fr_340px] gap-8">
+      <div id="newsGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 min-w-0"></div>
+
+      <aside id="infos" class="rounded-2xl bg-gris-50 border border-gris-200 p-6 h-fit">
+        <h3 class="text-lg font-extrabold text-foret-700 flex items-center gap-2">
+          <svg class="w-5 h-5 text-ivoire-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          Infos pratiques
+        </h3>
+        <div class="mt-5 space-y-5 text-[14px]">
+          <div class="flex gap-3">
+            <div class="w-10 h-10 rounded-lg bg-foret-600 text-white flex items-center justify-center shrink-0 font-extrabold text-lg">+</div>
+            <div class="min-w-0">
+              <p class="font-bold text-gris-800">Pharmacie de garde</p>
+              <p class="text-gris-600">Semaine du 23 au 29 novembre 2026</p>
+              <p class="mt-1 font-semibold text-foret-700">Pharmacie du Grand Marché</p>
+              <p class="text-gris-600">Ouverte 24h/24 · Quartier Commerce</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-10 h-10 rounded-lg bg-ivoire-600 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18l-2-5H5zM4 9v11h16V9M9 20v-6h6v6"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-gris-800">Jours de marché</p>
+              <p class="text-gris-600">Grand marché : tous les jours</p>
+              <p class="text-gris-600">Grande foire hebdomadaire : <strong class="text-gris-800">le samedi</strong></p>
+              <p class="text-gris-600">Nettoyage général : 1<sup>er</sup> lundi du mois</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-10 h-10 rounded-lg bg-foret-100 text-foret-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M3 11h18M7 17v2M17 17v2"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-gris-800">Transport interurbain</p>
+              <p class="text-gris-600">Gare routière de Danané : départs quotidiens vers Man, Duékoué, Yamoussoukro et Abidjan.</p>
+              <p class="text-gris-600">Liaisons vers la frontière guinéenne et libérienne.</p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-5 pt-4 border-t border-gris-200 text-[12px] text-gris-400">Informations mises à jour chaque lundi par le Service Communication.</p>
+        <div class="mt-5 rounded-xl bg-foret-700 text-white p-4">
+          <p class="eyebrow text-ivoire-500 text-[11px]">Agenda</p>
+          <ul class="mt-2 space-y-2 text-[14px]">
+            <li class="flex gap-3"><span class="font-extrabold tabnum text-ivoire-500 w-12 shrink-0">05 DÉC</span><span>Session ordinaire du Conseil municipal</span></li>
+            <li class="flex gap-3"><span class="font-extrabold tabnum text-ivoire-500 w-12 shrink-0">13 DÉC</span><span>Journée de salubrité « Danané propre »</span></li>
+            <li class="flex gap-3"><span class="font-extrabold tabnum text-ivoire-500 w-12 shrink-0">20 DÉC</span><span>Arbre de Noël des enfants de la commune</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÉCOUVRIR DANANÉ ============ -->
+<section id="decouvrir" class="py-16 md:py-24 bg-gris-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="min-w-0">
+        <p class="eyebrow text-ivoire-600">Découvrir Danané</p>
+        <h2 class="mt-2 text-2xl md:text-4xl font-extrabold text-foret-700">Terre Dan, montagnes et carrefour de trois nations</h2>
+        <p class="mt-4 text-[17px] text-gris-600 leading-relaxed max-w-[60ch]">Nichée dans les montagnes de l'Ouest, Danané est le cœur du pays Dan (Yacouba). Ses traditions vivantes, ses forêts et ses reliefs en font une destination unique, tandis que sa position frontalière avec la Guinée et le Libéria en fait un pôle d'échanges commerciaux majeur pour toute la sous-région.</p>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl p-5 border border-gris-200">
+            <div class="w-10 h-10 rounded-lg bg-foret-50 text-foret-700 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10v7a5 5 0 0 1-10 0z"/><path d="M9.5 7.5h1.5M13 7.5h1.5M10 11.5c1 .8 3 .8 4 0"/><path d="M12 15v6"/></svg>
+            </div>
+            <h3 class="mt-3 font-bold text-gris-800">Culture Dan</h3>
+            <p class="mt-1 text-[14px] text-gris-600">Masques sacrés, danses des échassiers et fêtes traditionnelles rythment la vie des villages.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-gris-200">
+            <div class="w-10 h-10 rounded-lg bg-foret-50 text-foret-700 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 20 6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg>
+            </div>
+            <h3 class="mt-3 font-bold text-gris-800">Paysages montagneux</h3>
+            <p class="mt-1 text-[14px] text-gris-600">Collines verdoyantes, forêts et ponts de lianes traditionnels à découvrir aux alentours.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-gris-200">
+            <div class="w-10 h-10 rounded-lg bg-foret-50 text-foret-700 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V9h12v11M9 9V5h6v4"/><path d="M10 13h4"/></svg>
+            </div>
+            <h3 class="mt-3 font-bold text-gris-800">Artisanat</h3>
+            <p class="mt-1 text-[14px] text-gris-600">Sculpture sur bois, tissage et vannerie : le savoir-faire des artisans Dan est reconnu bien au-delà de la région.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-gris-200">
+            <div class="w-10 h-10 rounded-lg bg-foret-50 text-foret-700 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <h3 class="mt-3 font-bold text-gris-800">Carrefour stratégique</h3>
+            <p class="mt-1 text-[14px] text-gris-600">Porte d'entrée vers la Guinée et le Libéria, Danané est un pôle commercial et logistique de l'Ouest ivoirien.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte schématique -->
+      <div class="relative rounded-2xl bg-white border border-gris-200 p-5 min-w-0">
+        <p class="eyebrow text-gris-400 text-[11px]">Position de Danané · carte schématique</p>
+        <svg class="mt-3 w-full h-auto" viewBox="0 0 420 340" role="img" aria-label="Carte schématique : Danané à la frontière de la Guinée et du Libéria">
+          <rect width="420" height="340" rx="12" fill="#F8F9FA"/>
+          <path d="M0 0 H230 C215 40 180 70 150 95 C120 120 90 125 0 130 Z" fill="#FFF3E8"/>
+          <path d="M0 130 C90 125 120 120 150 95 C170 150 160 220 130 340 H0 Z" fill="#EEF6EE"/>
+          <path d="M230 0 H420 V340 H130 C160 220 170 150 150 95 C180 70 215 40 230 0 Z" fill="#D6EAD7"/>
+          <path d="M0 130 C90 125 120 120 150 95 C180 70 215 40 230 0" fill="none" stroke="#8A948C" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M150 95 C170 150 160 220 130 340" fill="none" stroke="#8A948C" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="40" y="60" font-size="14" font-weight="700" fill="#BF4300" font-family="Plus Jakarta Sans, sans-serif">GUINÉE</text>
+          <text x="35" y="240" font-size="14" font-weight="700" fill="#2E7D32" font-family="Plus Jakarta Sans, sans-serif">LIBÉRIA</text>
+          <text x="275" y="300" font-size="14" font-weight="700" fill="#103A14" font-family="Plus Jakarta Sans, sans-serif">CÔTE D'IVOIRE</text>
+          <path d="M195 150 L330 120" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+          <path d="M330 120 L380 170" stroke="#E65100" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0"/>
+          <circle cx="330" cy="120" r="6" fill="#fff" stroke="#164D1A" stroke-width="2.5"/>
+          <text x="340" y="112" font-size="13" font-weight="600" fill="#1F2A22" font-family="Plus Jakarta Sans, sans-serif">Man</text>
+          <text x="352" y="190" font-size="12" fill="#4F5A52" font-family="Plus Jakarta Sans, sans-serif">→ Duékoué</text>
+          <circle cx="195" cy="150" r="14" fill="#E65100" opacity=".2"/>
+          <circle cx="195" cy="150" r="8" fill="#1B5E20" stroke="#fff" stroke-width="2.5"/>
+          <text x="210" y="172" font-size="16" font-weight="800" fill="#1B5E20" font-family="Plus Jakarta Sans, sans-serif">Danané</text>
+          <text x="210" y="188" font-size="11" fill="#4F5A52" font-family="Plus Jakarta Sans, sans-serif">Région du Tonkpi</text>
+        </svg>
+        <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-lg bg-foret-50 p-3"><p class="text-[12px] text-gris-600">Frontières</p><p class="font-extrabold text-foret-700">2 pays</p></div>
+          <div class="rounded-lg bg-foret-50 p-3"><p class="text-[12px] text-gris-600">Peuple</p><p class="font-extrabold text-foret-700">Dan</p></div>
+          <div class="rounded-lg bg-foret-50 p-3"><p class="text-[12px] text-gris-600">Région</p><p class="font-extrabold text-foret-700">Tonkpi</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-foret-900 text-foret-100">
+  <div class="max-w-7xl mx-auto px-4 py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="w-16 h-16 rounded-xl bg-white p-1 shrink-0"><img src="img/logo.jpg" alt="Armoiries de la Commune de Danané" class="w-full h-full object-contain"></span>
+        <div><p class="font-extrabold text-white text-lg leading-tight">Mairie de Danané</p><p class="text-[13px]">La Cité des Ronces</p></div>
+      </div>
+      <p class="mt-4 text-[14px] leading-relaxed">Portail officiel de la Commune de Danané, Région du Tonkpi, République de Côte d'Ivoire.</p>
+      <p class="mt-3 text-[13px] italic text-foret-200">Unité – Développement – Paix</p>
+    </div>
+    <div>
+      <h4 class="font-bold text-white">Nous trouver</h4>
+      <ul class="mt-4 space-y-2.5 text-[14px]">
+        <li>Hôtel de Ville de Danané<br>BP 612, Danané</li>
+        <li class="tabnum select-all">+225 27 32 79 23 63</li>
+        <li class="select-all break-all">secretariat@mairiedanane.ci</li>
+        <li>Lun – Ven : 7h30 – 17h30</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white">Services municipaux</h4>
+      <ul class="mt-4 space-y-2.5 text-[14px]">
+        <li><a href="#" data-service="admin" class="hover:text-white">Service Administratif & État civil</a></li>
+        <li><a href="#" data-service="tech" class="hover:text-white">Services Techniques</a></li>
+        <li><a href="#" data-service="fin" class="hover:text-white">Service Financier</a></li>
+        <li><a href="#" data-service="socio" class="hover:text-white">Service Socioculturel</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white">Accès rapides</h4>
+      <ul class="mt-4 space-y-2.5 text-[14px]">
+        <li><a href="#demarches" class="hover:text-white">Démarches administratives</a></li>
+        <li><a href="#projets" class="hover:text-white">Grands projets</a></li>
+        <li><a href="#actualites" class="hover:text-white">Communiqués</a></li>
+        <li><button data-open-contact class="hover:text-white">Contacter la Mairie</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap justify-between gap-3 text-[13px] text-foret-200">
+      <p>© 2026 Mairie de Danané. Tous droits réservés.</p>
+      <div class="flex flex-wrap gap-5">
+        <button data-info="mentions" class="hover:text-white">Mentions légales</button>
+        <button data-info="donnees" class="hover:text-white">Données personnelles</button>
+        <button data-info="accessibilite" class="hover:text-white">Accessibilité</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODALE GÉNÉRIQUE ============ -->
+<div id="modal" class="modal fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4" data-open="false" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop absolute inset-0 bg-foret-900/60 backdrop-blur-sm" data-close></div>
+  <div class="modal-panel relative bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl shadow-2xl" style="padding-bottom: env(safe-area-inset-bottom, 0px)">
+    <button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gris-100 hover:bg-gris-200 flex items-center justify-center z-10" data-close aria-label="Fermer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl bg-foret-800 text-white text-[14px] font-medium shadow-xl" style="bottom: calc(24px + env(safe-area-inset-bottom, 0px))" hidden></div>
+
+<script>
+(function () {
+  // ---------------- Données ----------------
+  const ICONS = {
+    naissance: '<path d="M9 12h.01M15 12h.01"/><path d="M10 16c.6.4 1.3.6 2 .6s1.4-.2 2-.6"/><path d="M19 6.3a9 9 0 1 1-14 0"/><path d="M12 3c1.5 0 2.5 1 2.5 2.2"/>',
+    mariage: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m10 4 2 3 2-3"/>',
+    legalisation: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><circle cx="12" cy="15" r="3"/><path d="m10.5 17.5-1 3 2.5-1 2.5 1-1-3"/>',
+    urbanisme: '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M9 11h.01M15 11h.01"/>',
+    salle: '<path d="M4 21V10l8-6 8 6v11z"/><path d="M8 21v-4a4 4 0 0 1 8 0v4"/><path d="M12 8v2"/>',
+    stage: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    deces: '<path d="M12 3v18M7 8h10"/>'
+  };
+
+  const DEMARCHES = {
+    naissance: {
+      titre: "Acte de naissance", icone: "naissance", service: "Service de l'État civil", delai: "Déclaration : dans les 3 mois suivant la naissance · Extrait délivré sous 24 à 48 h",
+      cout: "Déclaration dans le délai légal : gratuite · Extrait : timbre fiscal",
+      resume: "Déclaration de naissance, extrait et copie intégrale.",
+      pieces: ["Certificat de naissance délivré par la maternité ou le centre de santé", "Pièces d'identité du père et de la mère (CNI, attestation d'identité ou passeport)", "Extrait d'acte de mariage des parents, le cas échéant", "Pour un extrait ou une copie intégrale : numéro, date et année de l'acte", "Pour une naissance non déclarée dans les délais : jugement supplétif du tribunal"],
+      note: "Les extraits peuvent être retirés par un parent direct muni de sa pièce d'identité."
+    },
+    mariage: {
+      titre: "Mariage & état civil", icone: "mariage", service: "Service de l'État civil", delai: "Dépôt du dossier au moins 1 mois avant la date souhaitée · Publication des bans : 10 jours",
+      cout: "Selon la délibération du Conseil municipal en vigueur",
+      resume: "Dossier de mariage civil, publication des bans, célébration.",
+      pieces: ["Extraits d'acte de naissance des futurs époux datant de moins de 3 mois", "Copies des pièces d'identité des futurs époux", "Certificats de résidence ou de domicile", "Certificats médicaux prénuptiaux", "Copies des pièces d'identité des témoins (un ou deux par époux)", "Deux photos d'identité récentes de chaque futur époux", "Le cas échéant : acte de décès du conjoint précédent ou jugement de divorce"],
+      note: "La date de célébration est fixée avec le service de l'État civil après vérification du dossier."
+    },
+    legalisation: {
+      titre: "Légalisation de documents", icone: "legalisation", service: "Service Administratif", delai: "Délivrance le jour même ou sous 24 h",
+      cout: "Timbre fiscal par document",
+      resume: "Légalisation de signature et certification de copies conformes.",
+      pieces: ["Document original", "Photocopies lisibles du document à certifier", "Pièce d'identité en cours de validité du demandeur", "Pour une légalisation de signature : présence obligatoire du signataire"],
+      note: "La Mairie ne légalise pas les documents rédigés dans une langue étrangère sans traduction officielle."
+    },
+    urbanisme: {
+      titre: "Permis de construire & urbanisme", icone: "urbanisme", service: "Services Techniques municipaux", delai: "Instruction : environ 30 jours après dépôt d'un dossier complet",
+      cout: "Selon la surface et la nature des travaux (barème officiel)",
+      resume: "Permis de construire, certificat d'urbanisme, attestation de lotissement.",
+      pieces: ["Demande adressée à Monsieur le Maire (imprimé disponible au service)", "Copie du titre foncier, de l'ACD ou de la lettre d'attribution du lot", "Plan de situation et plan de masse", "Plans d'architecture (façades, coupes, niveaux) signés", "Copie de la pièce d'identité du propriétaire", "Quittance de paiement des frais d'instruction"],
+      note: "Les dossiers sont instruits en lien avec la Direction départementale de la Construction et de l'Urbanisme."
+    },
+    salle: {
+      titre: "Réservation salle des fêtes", icone: "salle", service: "Service Socioculturel", delai: "Réservation au moins 2 semaines à l'avance",
+      cout: "Redevance et caution selon le type d'événement",
+      resume: "Mariages, baptêmes, conférences et manifestations culturelles.",
+      pieces: ["Demande écrite adressée à Monsieur le Maire précisant la date et la nature de l'événement", "Copie de la pièce d'identité du demandeur", "Nombre de participants attendus", "Reçu de paiement de la redevance", "Versement d'une caution, restituée après l'état des lieux"],
+      note: "Le planning de disponibilité est consultable au Service Socioculturel."
+    },
+    stage: {
+      titre: "Demande de stage / emploi", icone: "stage", service: "Service des Ressources humaines", delai: "Réponse sous 30 jours selon les besoins des services",
+      cout: "Gratuit",
+      resume: "Stages académiques, stages de qualification et candidatures spontanées.",
+      pieces: ["Lettre de motivation adressée à Monsieur le Maire", "Curriculum vitae à jour", "Copies certifiées des diplômes", "Copie de la pièce d'identité", "Pour un stage : lettre de recommandation de l'établissement", "Une photo d'identité récente"],
+      note: "Les jeunes de la commune sont encouragés à déposer leur candidature pour les travaux à haute intensité de main-d'œuvre."
+    },
+    deces: {
+      titre: "Déclaration de décès", icone: "deces", service: "Service de l'État civil", delai: "Déclaration dans les 15 jours suivant le décès",
+      cout: "Déclaration gratuite · Extrait : timbre fiscal",
+      resume: "Déclaration, acte et permis d'inhumer.",
+      pieces: ["Certificat de décès établi par un médecin ou le centre de santé", "Pièce d'identité du défunt", "Pièce d'identité du déclarant", "Extrait d'acte de naissance du défunt, si disponible"],
+      note: "Toutes nos condoléances aux familles éprouvées. Le service vous accompagne dans les démarches."
+    }
+  };
+  const ORDRE_CARTES = ["naissance", "mariage", "legalisation", "urbanisme", "salle", "stage"];
+
+  const ARTICLES = [
+    { cat: "Communiqué officiel", couleur: "bg-ivoire-600", date: "24 novembre 2026", titre: "Enregistrement tardif des naissances : audiences foraines dans les villages",
+      resume: "Du 2 au 18 décembre, des audiences foraines permettront aux enfants non déclarés d'obtenir un jugement supplétif.",
+      texte: ["Le Maire de la Commune de Danané informe les populations qu'une campagne d'enregistrement tardif des naissances se tiendra du 2 au 18 décembre 2026, en collaboration avec le Tribunal de première instance.", "Des audiences foraines seront organisées dans les villages rattachés à la commune selon un calendrier affiché à la Mairie et transmis aux chefs de village.", "Les parents concernés sont invités à se présenter munis de deux témoins majeurs, de leur pièce d'identité et de tout document attestant de la naissance de l'enfant (carnet de vaccination, certificat de naissance)."] },
+    { cat: "Travaux", couleur: "bg-foret-600", date: "19 novembre 2026", titre: "Reprofilage de la voie principale du quartier Commerce : la circulation déviée",
+      resume: "Les travaux de reprofilage et de curage des caniveaux débutent le 30 novembre pour une durée de trois semaines.",
+      texte: ["Dans le cadre du programme de réhabilitation de la voirie urbaine, les Services Techniques municipaux engagent les travaux de reprofilage de la voie principale du quartier Commerce.", "Pendant la durée des travaux, la circulation des véhicules sera déviée par les voies secondaires. Une signalisation sera mise en place.", "La Mairie remercie les commerçants et riverains pour leur compréhension et leur collaboration."] },
+    { cat: "Culture & Sport", couleur: "bg-foret-500", date: "12 novembre 2026", titre: "Tournoi inter-quartiers de football : la finale prévue au stade municipal",
+      resume: "Huit équipes de quartiers se sont affrontées pendant un mois. La finale se jouera le samedi 6 décembre.",
+      texte: ["Organisé par le Service Socioculturel, le tournoi inter-quartiers a réuni huit équipes et des centaines de supporters chaque week-end.", "La finale se jouera le samedi 6 décembre 2026 à 15h30 au stade municipal, en présence des autorités municipales.", "Une prestation de danse traditionnelle Dan ouvrira la cérémonie. L'entrée est libre."] }
+  ];
+
+  const PROJETS = [
+    { titre: "Réhabilitation des routes urbaines et villageoises", lignes: [["Linéaire traité", "40 km reprofilés"], ["Zones concernées", "Quartiers urbains et pistes villageoises"], ["Maître d'ouvrage", "Commune de Danané"], ["Suivi", "Services Techniques municipaux"]], texte: "Le programme vise à désenclaver les quartiers et les villages, à faciliter l'évacuation des eaux pluviales et à permettre l'acheminement des produits agricoles vers le marché de Danané." },
+    { titre: "Modernisation du marché et des écoles", lignes: [["Marché", "Hangars, étals et assainissement des allées"], ["Écoles", "Réfection de salles de classe, tables-bancs"], ["Bénéficiaires", "Commerçants, élèves et enseignants"], ["Suivi", "Services Techniques et Service Socioculturel"]], texte: "Un marché propre et organisé, des salles de classe dignes : deux priorités pour l'économie locale et l'avenir de nos enfants." },
+    { titre: "Amélioration des centres de santé", lignes: [["Actions", "Réhabilitation, eau potable, électricité"], ["Personnel", "Construction de logements"], ["Zones", "Centre-ville et villages"], ["Partenaires", "District sanitaire de Danané"]], texte: "Rapprocher les soins des populations, notamment en zone rurale, et offrir de meilleures conditions de travail au personnel de santé." }
+  ];
+
+  const INFOS = {
+    conseil: { titre: "Le Conseil municipal", html: "<p>Le Conseil municipal, élu au suffrage universel, règle par ses délibérations les affaires de la commune : budget, projets d'équipement, tarifs des services municipaux.</p><ul class='mt-4 space-y-2'><li><strong>Le Maire :</strong> Lacina Diabaté Khalifa</li><li><strong>Les Adjoints au Maire :</strong> chargés des affaires administratives, financières, techniques et socioculturelles</li><li><strong>Les Conseillers municipaux</strong> représentant les quartiers et les villages de la commune</li></ul><p class='mt-4'>Les sessions ordinaires sont publiques. Prochaine session : <strong>vendredi 5 décembre 2026</strong> à l'Hôtel de Ville.</p>" },
+    organigramme: { titre: "Organigramme & services", html: "<div class='grid gap-3'><div class='rounded-lg bg-foret-600 text-white p-3 text-center font-bold'>Le Maire</div><div class='rounded-lg bg-foret-50 p-3 text-center font-semibold text-foret-700'>Secrétariat Général</div><div class='grid sm:grid-cols-2 gap-3'><div class='rounded-lg border border-gris-200 p-3'><strong>Service Administratif</strong><br><span class='text-gris-600 text-sm'>État civil, légalisation, courrier</span></div><div class='rounded-lg border border-gris-200 p-3'><strong>Services Techniques</strong><br><span class='text-gris-600 text-sm'>Voirie, urbanisme, salubrité</span></div><div class='rounded-lg border border-gris-200 p-3'><strong>Service Financier</strong><br><span class='text-gris-600 text-sm'>Budget, recettes, marchés</span></div><div class='rounded-lg border border-gris-200 p-3'><strong>Service Socioculturel</strong><br><span class='text-gris-600 text-sm'>Jeunesse, sport, culture, salle des fêtes</span></div></div></div>" },
+    budget: { titre: "Budget communal", html: "<p>Le budget de la commune est voté chaque année par le Conseil municipal. Il comprend une section de fonctionnement (salaires, entretien, services) et une section d'investissement (voirie, écoles, santé, marché).</p><p class='mt-3'>Dans un souci de transparence, la synthèse du budget primitif et le compte administratif seront publiés sur ce portail après leur adoption.</p><p class='mt-3 text-sm text-gris-600'>Documents disponibles sur demande au Service Financier.</p>" },
+    mentions: { titre: "Mentions légales", html: "<p><strong>Éditeur :</strong> Mairie de Danané, BP 612, Danané, Côte d'Ivoire.</p><p class='mt-2'><strong>Directeur de publication :</strong> le Maire de la Commune de Danané.</p><p class='mt-2'><strong>Contact :</strong> secretariat@mairiedanane.ci · +225 27 32 79 23 63</p><p class='mt-2'>Les contenus de ce site sont la propriété de la Mairie de Danané. Toute reproduction doit mentionner la source.</p>" },
+    donnees: { titre: "Données personnelles", html: "<p>Les informations transmises via les formulaires de ce portail sont destinées exclusivement aux services de la Mairie de Danané pour le traitement de vos demandes. Elles ne sont ni cédées ni vendues à des tiers.</p><p class='mt-3'>Vous pouvez demander l'accès, la rectification ou la suppression de vos données auprès du Secrétariat Général.</p>" },
+    accessibilite: { titre: "Accessibilité", html: "<p>Ce portail a été conçu pour être consulté sur téléphone mobile, tablette et ordinateur, avec des contrastes renforcés et une navigation au clavier.</p><p class='mt-3'>Si vous rencontrez une difficulté d'accès, contactez le Service Communication.</p>" }
+  };
+  const SERVICES = {
+    admin: { titre: "Service Administratif & État civil", html: "<p>Naissances, mariages, décès, légalisations, certificats de résidence et gestion du courrier.</p><p class='mt-3'><strong>Accueil :</strong> rez-de-chaussée de l'Hôtel de Ville, du lundi au vendredi, de 7h30 à 17h30.</p>" },
+    tech: { titre: "Services Techniques", html: "<p>Voirie, éclairage public, urbanisme, permis de construire, lotissements, salubrité et suivi des chantiers communaux.</p>" },
+    fin: { titre: "Service Financier", html: "<p>Préparation et exécution du budget, recouvrement des taxes communales (marchés, patentes, stationnement), suivi des marchés publics.</p>" },
+    socio: { titre: "Service Socioculturel", html: "<p>Jeunesse, sport, culture, action sociale, promotion du patrimoine Dan et gestion de la salle des fêtes.</p>" }
+  };
+
+  // ---------------- Utilitaires ----------------
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const icon = (k, cls = "w-6 h-6") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+  const check = '<svg class="w-4 h-4 text-foret-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>';
+
+  // ---------------- Cartes démarches ----------------
+  $("#demarchesGrid").innerHTML = ORDRE_CARTES.map(k => {
+    const d = DEMARCHES[k];
+    return `<button data-demarche="${k}" class="demarche-card group text-left bg-white rounded-2xl border border-gris-200 p-6 hover:border-foret-500 hover:shadow-xl transition flex flex-col">
+      <div class="flex items-start justify-between gap-3">
+        <div class="w-14 h-14 rounded-xl bg-foret-50 text-foret-700 group-hover:bg-foret-600 group-hover:text-white transition flex items-center justify-center">${icon(d.icone, "w-7 h-7")}</div>
+        <span class="text-[12px] font-semibold px-2.5 py-1 rounded-full bg-gris-50 text-gris-600">${d.pieces.length} pièces</span>
+      </div>
+      <h3 class="mt-5 text-lg font-bold text-gris-800 group-hover:text-foret-700">${d.titre}</h3>
+      <p class="mt-1 text-[14px] text-gris-600">${d.resume}</p>
+      <div class="apercu">
+        <ul class="mt-4 pt-4 border-t border-gris-100 space-y-1.5 text-[13px] text-gris-800">
+          ${d.pieces.slice(0, 3).map(p => `<li class="flex gap-2">${check}<span>${p}</span></li>`).join("")}
+        </ul>
+      </div>
+      <span class="mt-5 inline-flex items-center gap-1 text-[14px] font-semibold text-ivoire-600">Voir les pièces à fournir <span class="transition group-hover:translate-x-1">→</span></span>
+    </button>`;
+  }).join("");
+
+  // ---------------- Actualités ----------------
+  $("#newsGrid").innerHTML = ARTICLES.map((a, i) => `
+    <article class="rounded-2xl border border-gris-200 overflow-hidden bg-white flex flex-col hover:shadow-lg transition">
+      <div class="h-2 ${a.couleur}"></div>
+      <div class="p-6 flex flex-col gap-3 flex-1">
+        <div class="flex flex-wrap items-center gap-2 text-[12px]">
+          <span class="px-2.5 py-1 rounded-full ${a.couleur} text-white font-bold">${a.cat}</span>
+          <time class="text-gris-400 font-medium">${a.date}</time>
+        </div>
+        <h3 class="text-[17px] font-bold text-gris-800 leading-snug">${a.titre}</h3>
+        <p class="text-[14px] text-gris-600">${a.resume}</p>
+        <button data-article="${i}" class="mt-auto self-start text-ivoire-600 font-semibold text-[14px] hover:underline">Lire la suite →</button>
+      </div>
+    </article>`).join("");
+
+  // ---------------- Modale ----------------
+  const modal = $("#modal"), body = $("#modalBody");
+  let lastFocus = null;
+  function openModal(html) {
+    lastFocus = document.activeElement;
+    body.innerHTML = html;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => { modal.dataset.open = "true"; const f = body.querySelector("input, select, textarea, button"); (f || $("[data-close].absolute", modal)).focus(); });
+  }
+  function closeModal() {
+    modal.dataset.open = "false";
+    document.body.style.overflow = "";
+    setTimeout(() => { modal.hidden = true; body.innerHTML = ""; if (lastFocus) lastFocus.focus(); }, 200);
+  }
+  modal.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+  const header = (eyebrow, titre, iconKey) => `
+    <div class="bg-foret-700 text-white px-6 sm:px-8 pt-8 pb-6 pr-16">
+      <div class="flex items-center gap-4">
+        ${iconKey ? `<div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">${icon(iconKey)}</div>` : ""}
+        <div><p class="eyebrow text-ivoire-500 text-[11px]">${eyebrow}</p><h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold">${titre}</h2></div>
+      </div>
+    </div>`;
+
+  function showDemarche(k) {
+    const d = DEMARCHES[k]; if (!d) return;
+    openModal(`${header(d.service, d.titre, d.icone)}
+      <div class="px-6 sm:px-8 py-6">
+        <h3 class="font-bold text-gris-800">Pièces à fournir</h3>
+        <ol class="mt-3 space-y-2.5">${d.pieces.map((p, i) => `<li class="flex gap-3 text-[15px]"><span class="w-6 h-6 rounded-full bg-foret-50 text-foret-700 text-[12px] font-bold flex items-center justify-center shrink-0 tabnum">${i + 1}</span><span>${p}</span></li>`).join("")}</ol>
+        <div class="mt-6 grid sm:grid-cols-2 gap-3 text-[14px]">
+          <div class="rounded-xl bg-gris-50 p-4"><p class="text-gris-400 font-semibold text-[12px] eyebrow">Délai</p><p class="mt-1 text-gris-800">${d.delai}</p></div>
+          <div class="rounded-xl bg-gris-50 p-4"><p class="text-gris-400 font-semibold text-[12px] eyebrow">Frais</p><p class="mt-1 text-gris-800">${d.cout}</p></div>
+        </div>
+        <p class="mt-4 text-[14px] text-gris-600 flex gap-2"><svg class="w-5 h-5 text-ivoire-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>${d.note}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button data-rdv="${k}" class="px-5 py-3 rounded-lg bg-ivoire-600 hover:bg-ivoire-700 text-white font-semibold">Prendre rendez-vous</button>
+          <button data-copy-list="${k}" class="px-5 py-3 rounded-lg border-2 border-foret-600 text-foret-700 font-semibold hover:bg-foret-50">Copier la liste</button>
+        </div>
+      </div>`);
+  }
+
+  function contactForm(objet) {
+    const options = ["Renseignement général", "Prise de rendez-vous", ...Object.values(DEMARCHES).map(d => d.titre), "Réclamation / signalement", "Autre"];
+    openModal(`${header("Secrétariat de la Mairie", "Contacter la Mairie")}
+      <div class="px-6 sm:px-8 py-6">
+        <div class="grid sm:grid-cols-3 gap-3 text-[13px] mb-6">
+          <div class="rounded-xl bg-gris-50 p-3"><p class="text-gris-400 font-semibold">Téléphone</p><p class="font-bold text-gris-800 tabnum select-all">+225 27 32 79 23 63</p></div>
+          <div class="rounded-xl bg-gris-50 p-3 min-w-0"><p class="text-gris-400 font-semibold">E-mail</p><p class="font-bold text-gris-800 select-all break-all">secretariat@mairiedanane.ci</p></div>
+          <div class="rounded-xl bg-gris-50 p-3"><p class="text-gris-400 font-semibold">Adresse</p><p class="font-bold text-gris-800">BP 612, Danané</p></div>
+        </div>
+        <form id="contactForm" novalidate class="grid gap-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label for="c-nom" class="block text-[13px] font-semibold text-gris-800 mb-1">Nom et prénoms *</label><input id="c-nom" required class="w-full rounded-lg border border-gris-200 px-3 py-2.5 focus:border-foret-500 focus:ring-2 focus:ring-foret-100 outline-none" placeholder="Ex. : Gueu Bernard"></div>
+            <div><label for="c-tel" class="block text-[13px] font-semibold text-gris-800 mb-1">Téléphone *</label><input id="c-tel" required inputmode="tel" class="w-full rounded-lg border border-gris-200 px-3 py-2.5 focus:border-foret-500 focus:ring-2 focus:ring-foret-100 outline-none" placeholder="07 00 00 00 00"></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label for="c-quartier" class="block text-[13px] font-semibold text-gris-800 mb-1">Quartier ou village</label><input id="c-quartier" class="w-full rounded-lg border border-gris-200 px-3 py-2.5 focus:border-foret-500 focus:ring-2 focus:ring-foret-100 outline-none" placeholder="Ex. : Quartier Commerce"></div>
+            <div><label for="c-objet" class="block text-[13px] font-semibold text-gris-800 mb-1">Objet *</label><select id="c-objet" class="w-full rounded-lg border border-gris-200 px-3 py-2.5 bg-white focus:border-foret-500 outline-none">${options.map(o => `<option${o === objet ? " selected" : ""}>${o}</option>`).join("")}</select></div>
+          </div>
+          <div><label for="c-msg" class="block text-[13px] font-semibold text-gris-800 mb-1">Votre message *</label><textarea id="c-msg" required rows="4" class="w-full rounded-lg border border-gris-200 px-3 py-2.5 focus:border-foret-500 focus:ring-2 focus:ring-foret-100 outline-none" placeholder="Décrivez votre demande..."></textarea></div>
+          <p id="formError" class="text-[14px] text-ivoire-700 font-medium" hidden>Veuillez renseigner votre nom, votre téléphone et votre message.</p>
+          <button class="justify-self-start px-6 py-3 rounded-lg bg-foret-600 hover:bg-foret-700 text-white font-semibold">Envoyer ma demande</button>
+        </form>
+      </div>`);
+    $("#contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const nom = $("#c-nom").value.trim(), tel = $("#c-tel").value.trim(), msg = $("#c-msg").value.trim();
+      if (!nom || !tel || !msg) { $("#formError").hidden = false; return; }
+      const ref = "DAN-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
+      body.querySelector(".px-6.py-6, .sm\\:px-8.py-6").innerHTML = `
+        <div class="text-center py-6">
+          <div class="mx-auto w-16 h-16 rounded-full bg-foret-50 text-foret-600 flex items-center justify-center"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg></div>
+          <h3 class="mt-4 text-xl font-extrabold text-foret-700">Demande enregistrée</h3>
+          <p class="mt-2 text-gris-600">Merci ${nom.split(" ")[0]}. Votre numéro de suivi est <strong class="tabnum text-gris-800">${ref}</strong>.</p>
+          <p class="mt-1 text-gris-600">Objet : ${$("#c-objet") ? "" : ""}${escapeHtml(document.getElementById("c-objet")?.value || "")}</p>
+          <p class="mt-4 text-[13px] text-gris-400">Maquette de démonstration : dans la version en ligne, la demande sera transmise au Secrétariat, qui vous rappellera au ${escapeHtml(tel)}.</p>
+          <button data-close class="mt-6 px-6 py-3 rounded-lg bg-foret-600 text-white font-semibold">Fermer</button>
+        </div>`;
+    });
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  function eDemarches() {
+    const all = Object.entries(DEMARCHES);
+    openModal(`${header("Services en ligne", "E-Démarches")}
+      <div class="px-6 sm:px-8 py-6">
+        <p class="text-gris-600">Choisissez une démarche pour consulter les pièces à fournir et préparer votre passage au guichet.</p>
+        <div class="mt-5 grid sm:grid-cols-2 gap-3">
+          ${all.map(([k, d]) => `<button data-demarche="${k}" class="flex items-center gap-3 text-left rounded-xl border border-gris-200 p-4 hover:border-foret-500 hover:bg-foret-50 transition">
+            <span class="w-10 h-10 rounded-lg bg-foret-50 text-foret-700 flex items-center justify-center shrink-0">${icon(d.icone, "w-5 h-5")}</span>
+            <span class="min-w-0"><span class="block font-bold text-gris-800 text-[15px]">${d.titre}</span><span class="block text-[12px] text-gris-600">${d.service}</span></span>
+          </button>`).join("")}
+        </div>
+        <div class="mt-6 rounded-xl bg-ivoire-50 border border-ivoire-100 p-4 text-[14px] text-gris-800 flex gap-3">
+          <svg class="w-5 h-5 text-ivoire-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <span>Prochaine étape : demande d'extrait d'acte de naissance en ligne avec paiement par Mobile Money et retrait au guichet.</span>
+        </div>
+      </div>`);
+  }
+
+  function showArticle(i) {
+    const a = ARTICLES[i];
+    openModal(`${header(a.cat + " · " + a.date, a.titre)}
+      <div class="px-6 sm:px-8 py-6 space-y-4 text-[16px] leading-relaxed text-gris-800">${a.texte.map(p => `<p>${p}</p>`).join("")}
+        <p class="pt-4 border-t border-gris-100 text-[14px] text-gris-600">Le Service Communication de la Mairie de Danané</p></div>`);
+  }
+  function showProjet(i) {
+    const p = PROJETS[i];
+    openModal(`${header("Grand projet", p.titre)}
+      <div class="px-6 sm:px-8 py-6">
+        <p class="text-gris-800 leading-relaxed">${p.texte}</p>
+        <dl class="mt-5 divide-y divide-gris-100 border-y border-gris-100">${p.lignes.map(([k, v]) => `<div class="py-3 grid grid-cols-[140px_1fr] gap-3 text-[14px]"><dt class="text-gris-400 font-semibold">${k}</dt><dd class="text-gris-800">${v}</dd></div>`).join("")}</dl>
+        <button data-open-contact class="mt-6 px-5 py-3 rounded-lg bg-ivoire-600 text-white font-semibold">Signaler un problème sur un chantier</button>
+      </div>`);
+  }
+  function showInfo(o) { openModal(`${header("Mairie de Danané", o.titre)}<div class="px-6 sm:px-8 py-6 text-[15px] leading-relaxed text-gris-800">${o.html}</div>`); }
+
+  // ---------------- Toast ----------------
+  let toastT;
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+
+  // ---------------- Délégation des clics ----------------
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-demarche],[data-open-contact],[data-open-edemarches],[data-article],[data-projet],[data-info],[data-service],[data-rdv],[data-copy-list]");
+    if (!el) return;
+    e.preventDefault();
+    closeMobile();
+    const swap = fn => { if (!modal.hidden) { modal.dataset.open = "false"; setTimeout(fn, 160); } else fn(); };
+    if (el.dataset.demarche) swap(() => showDemarche(el.dataset.demarche));
+    else if (el.hasAttribute("data-open-contact")) swap(() => contactForm());
+    else if (el.hasAttribute("data-open-edemarches")) swap(eDemarches);
+    else if (el.dataset.article) swap(() => showArticle(+el.dataset.article));
+    else if (el.dataset.projet) swap(() => showProjet(+el.dataset.projet));
+    else if (el.dataset.info) swap(() => showInfo(INFOS[el.dataset.info]));
+    else if (el.dataset.service) swap(() => showInfo(SERVICES[el.dataset.service]));
+    else if (el.dataset.rdv) swap(() => contactForm("Prise de rendez-vous"));
+    else if (el.dataset.copyList) {
+      const d = DEMARCHES[el.dataset.copyList];
+      const txt = d.titre + " – Pièces à fournir :\n" + d.pieces.map((p, i) => (i + 1) + ". " + p).join("\n") + "\n\nMairie de Danané – +225 27 32 79 23 63";
+      const done = () => toast("Liste copiée dans le presse-papiers");
+      try { navigator.clipboard.writeText(txt).then(done, () => toast("Copie impossible : sélectionnez la liste manuellement")); }
+      catch (_) { toast("Copie impossible : sélectionnez la liste manuellement"); }
+    }
+  });
+
+  // ---------------- Menu mobile ----------------
+  const burger = $("#burger"), menu = $("#mobileMenu");
+  function closeMobile() { menu.hidden = true; burger.setAttribute("aria-expanded", "false"); }
+  burger.addEventListener("click", () => { const open = menu.hidden; menu.hidden = !open; burger.setAttribute("aria-expanded", String(open)); });
+  $$("#mobileMenu a[href^='#']").forEach(a => a.addEventListener("click", closeMobile));
+
+  // ---------------- Recherche ----------------
+  const INDEX = [
+    ...Object.entries(DEMARCHES).map(([k, d]) => ({ t: d.titre, s: "Démarche · " + d.service, mots: (d.titre + " " + d.resume + " " + d.pieces.join(" ")).toLowerCase(), act: () => showDemarche(k) })),
+    ...ARTICLES.map((a, i) => ({ t: a.titre, s: "Actualité · " + a.cat, mots: (a.titre + " " + a.resume).toLowerCase(), act: () => showArticle(i) })),
+    ...PROJETS.map((p, i) => ({ t: p.titre, s: "Grand projet", mots: (p.titre + " " + p.texte + " voirie route école marché santé").toLowerCase(), act: () => showProjet(i) })),
+    { t: "Pharmacie de garde", s: "Infos pratiques", mots: "pharmacie garde médicament santé nuit", act: () => document.getElementById("infos").scrollIntoView() },
+    { t: "Jours de marché", s: "Infos pratiques", mots: "marché foire samedi", act: () => document.getElementById("infos").scrollIntoView() },
+    { t: "Transport et gare routière", s: "Infos pratiques", mots: "transport car gare compagnie bus man abidjan", act: () => document.getElementById("infos").scrollIntoView() },
+    { t: "Mot du Maire", s: "La Mairie", mots: "maire lacina diabaté khalifa mot", act: () => document.getElementById("mot-du-maire").scrollIntoView() },
+    { t: "Conseil municipal", s: "La Mairie", mots: "conseil municipal adjoints conseillers session", act: () => showInfo(INFOS.conseil) },
+    { t: "Budget communal", s: "La Mairie", mots: "budget finances taxes", act: () => showInfo(INFOS.budget) },
+    { t: "Contacter la Mairie", s: "Contact", mots: "contact téléphone email adresse rendez-vous", act: () => contactForm() }
+  ];
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  INDEX.forEach(x => x.n = norm(x.mots + " " + x.t));
+  const input = $("#search"), box = $("#searchResults");
+  let current = [];
+  function renderResults(q) {
+    const terms = norm(q).split(/\s+/).filter(w => w.length > 1);
+    if (!terms.length) { box.hidden = true; return; }
+    current = INDEX.filter(x => terms.every(w => x.n.includes(w))).slice(0, 6);
+    box.innerHTML = current.length
+      ? current.map((r, i) => `<button type="button" data-r="${i}" class="w-full text-left px-4 py-3 hover:bg-foret-50 border-b border-gris-100 last:border-0"><span class="block font-semibold text-gris-800 text-[15px]">${r.t}</span><span class="block text-[12px] text-gris-400">${r.s}</span></button>`).join("")
+      : `<div class="px-4 py-4 text-[14px] text-gris-600">Aucun résultat pour « ${escapeHtml(q)} ». Essayez « naissance », « mariage » ou <button type="button" data-open-contact class="text-ivoire-600 font-semibold underline">contactez la Mairie</button>.</div>`;
+    box.hidden = false;
+  }
+  input.addEventListener("input", () => renderResults(input.value));
+  box.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { box.hidden = true; current[+b.dataset.r].act(); } });
+  $("#searchForm").addEventListener("submit", e => { e.preventDefault(); renderResults(input.value); if (current.length === 1) { box.hidden = true; current[0].act(); } });
+  $$(".suggest").forEach(b => b.addEventListener("click", () => { input.value = b.textContent; renderResults(input.value); input.focus(); }));
+  document.addEventListener("click", e => { if (!e.target.closest("#searchForm")) box.hidden = true; });
+
+  // ---------------- Compteurs ----------------
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target, target = +el.dataset.target, t0 = performance.now(), dur = 1400;
+        const step = now => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    $$(".counter").forEach(c => io.observe(c));
+  }
+})();
+</script>
+
+</body>
+</html>
